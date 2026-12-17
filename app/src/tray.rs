@@ -107,7 +107,10 @@ impl SonarTray {
             let ctx_menu = ctx;
             MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
                 if let Some(action) = action_for_menu_id(event.id()) {
-                    let wake_visible = matches!(action, TrayAction::Open | TrayAction::SelectTab(_));
+                    let wake_visible = matches!(
+                        action,
+                        TrayAction::Open | TrayAction::SelectTab(_) | TrayAction::Quit
+                    );
                     push_action(&q, action);
                     wake_viewport(&ctx_menu, wake_visible);
                 }

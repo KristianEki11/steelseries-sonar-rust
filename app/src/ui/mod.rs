@@ -205,7 +205,10 @@ impl SonarApp {
                 }
                 TrayAction::Quit => {
                     self.quitting = true;
+                    self.tray = None;
                     self.store.save();
+                    self.store.shutdown();
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 }
             }

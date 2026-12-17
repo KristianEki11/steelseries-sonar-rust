@@ -1,0 +1,19 @@
+blob_storage
+Cache
+Code Cache
+DawnGraphiteCache
+DawnWebGPUCache
+GPUCache
+IndexedDB
+Local State
+Local Storage
+lockfile
+Network
+Preferences
+Session Storage
+Shared Dictionary
+SharedStorage
+SharedStorage-wal
+shared_proto_db
+VideoDecodeStats
+WebStorage

@@ -1,0 +1,12 @@
+app/target/
+app/dist/
+*.pdb
+capture/
+reference/
+inbox/
+investigation.cany/
+build-activity.log
+feed.json
+transcript.json
+usage.json
+craft.json

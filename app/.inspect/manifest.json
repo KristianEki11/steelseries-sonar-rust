@@ -1,0 +1,440 @@
+{
+  "format": "craft-anything-recovery",
+  "inputs": [
+    {
+      "bytes": 769402,
+      "input": "render/122.js",
+      "input_index": 0,
+      "sha256": "1f8cab91c4f0551272900722f3c4ba1d42c22e35c0c0097c554a14047c728007"
+    },
+    {
+      "bytes": 485610,
+      "input": "render/136.js",
+      "input_index": 1,
+      "sha256": "ce072dcbb7770767010c2b2727922c145b70dd74395a0eb09772c2ef158ff8bb"
+    },
+    {
+      "bytes": 45620,
+      "input": "render/147.js",
+      "input_index": 2,
+      "sha256": "f8b7eb3b0bab0a0535a843c0753116a0293bbf4cbdb70542a461818da257b8e1"
+    },
+    {
+      "bytes": 15109,
+      "input": "render/157.js",
+      "input_index": 3,
+      "sha256": "dd48a8876daa5afdc35bdaa5df7383c269bd2ef5ad131c9b6b1a811dd6683892"
+    },
+    {
+      "bytes": 1413092,
+      "input": "render/166.js",
+      "input_index": 4,
+      "sha256": "8210d6640548f1aa9a04cd088f214cdc47127bd3a3af3ba50e2b9f33487a15c4"
+    },
+    {
+      "bytes": 671270,
+      "input": "render/249.js",
+      "input_index": 5,
+      "sha256": "5d59e9bf9e842601043e8c256aaa11feda6ac21208863b29319d1bc5a7df8444"
+    },
+    {
+      "bytes": 1093668,
+      "input": "render/301.js",
+      "input_index": 6,
+      "sha256": "c46ef41e8b640c1d31d131b7f0922906090a15b07e852680e1d5cdf53df5b68a"
+    },
+    {
+      "bytes": 47063,
+      "input": "render/331.js",
+      "input_index": 7,
+      "sha256": "635a3f700471afad6d5485a73ec46417e554c04160061acbc7c4e5eb09d0f9c9"
+    },
+    {
+      "bytes": 40191,
+      "input": "render/390.js",
+      "input_index": 8,
+      "sha256": "ee1863596f665d469810c272d2f3f9a03dcb6c1ad3d75eb95983b9c20e425b67"
+    },
+    {
+      "bytes": 56661,
+      "input": "render/498.js",
+      "input_index": 9,
+      "sha256": "3d79cbd07d95386d2674195357233b61f81d75fb508d5e596670c6f85f9b66b8"
+    },
+    {
+      "bytes": 446918,
+      "input": "render/513.js",
+      "input_index": 10,
+      "sha256": "6c808d5e9c326237e026e7821a8ebc2d7a3c3b48eb3d3594f1ecd2d58eee00b4"
+    },
+    {
+      "bytes": 31002,
+      "input": "render/528.js",
+      "input_index": 11,
+      "sha256": "f96ac78ddb301382f837d15f4dbe96c6637f83b54efab36784484ed60250eb1c"
+    },
+    {
+      "bytes": 76126,
+      "input": "render/542.js",
+      "input_index": 12,
+      "sha256": "d736e4f896fe4f22e49ed8a482246fe0d9586d6a15411f5dfd5da17d95f2fb37"
+    },
+    {
+      "bytes": 33755,
+      "input": "render/549.js",
+      "input_index": 13,
+      "sha256": "bddb5751d39c18df0f3f28afa760ce93ac3dedee083a7fbd6a918a6bfbb974e7"
+    },
+    {
+      "bytes": 235333,
+      "input": "render/556.js",
+      "input_index": 14,
+      "sha256": "bdff09d8230eea6412bfeed9b94641f987d7b441beeb1fbdd792a71378b3b930"
+    },
+    {
+      "bytes": 12162,
+      "input": "render/561.js",
+      "input_index": 15,
+      "sha256": "ba50c04da64b0d8beceddad6c94cc304b606b1be5cd19c236d5891b90d47ae1d"
+    },
+    {
+      "bytes": 39828,
+      "input": "render/645.js",
+      "input_index": 16,
+      "sha256": "a248f3c5e7e4f45e011fe480f153bb50da3057af21bbd70a06ec0f34e85a4712"
+    },
+    {
+      "bytes": 314582,
+      "input": "render/68.js",
+      "input_index": 17,
+      "sha256": "0ac713206ef510d18624062eee9e92e42bda9b817d0632deccc64bd9b112ffd7"
+    },
+    {
+      "bytes": 10008,
+      "input": "render/683.js",
+      "input_index": 18,
+      "sha256": "30a7f0293573fd7e123fe008a55c58a8c0fbb798bd8202d2eca366938ddbe72f"
+    },
+    {
+      "bytes": 85532,
+      "input": "render/706.js",
+      "input_index": 19,
+      "sha256": "a1e4451c0e8824ec4f330a69168dffb317a359999f8e4c9fadec4666f9e6f317"
+    },
+    {
+      "bytes": 9253258,
+      "input": "render/835.js",
+      "input_index": 20,
+      "sha256": "6bb94c55f537db6309f9faca2628ff9bf28604f5241be30aa10e7038cef4fcb2"
+    },
+    {
+      "bytes": 12642,
+      "input": "render/836.js",
+      "input_index": 21,
+      "sha256": "a5dde750473c9f989723771332d5e92241a0fc58f9f71a5c9acbdae783c6ef4c"
+    },
+    {
+      "bytes": 44482,
+      "input": "render/871.js",
+      "input_index": 22,
+      "sha256": "552c624ba2df7805ba0e6bae42abe2805352bf24996f040463e70048fdbebe83"
+    },
+    {
+      "bytes": 10590,
+      "input": "render/918.js",
+      "input_index": 23,
+      "sha256": "690c46db3d1c713fc1798ecfb7465df55512aff3d6dd62df0c1cd17cf9aff518"
+    },
+    {
+      "bytes": 54710,
+      "input": "render/923.js",
+      "input_index": 24,
+      "sha256": "f37519a006d4f67411f1dc29282a79e11a4342937ceb5aae4b69d5df22d7015b"
+    },
+    {
+      "bytes": 1906588,
+      "input": "render/993.js",
+      "input_index": 25,
+      "sha256": "ac7bc646f44e3625211b768e854e12b1540466a3938df161a97ee048b5795cdd"
+    },
+    {
+      "bytes": 5096,
+      "input": "render/about.js",
+      "input_index": 26,
+      "sha256": "30d5f0e509ae795efc0c426f48aa8023bef0566f4eb7df2a9647c68fc0357e79"
+    },
+    {
+      "bytes": 7874,
+      "input": "render/deviceConfig.js",
+      "input_index": 27,
+      "sha256": "518e0cee6decc890d40e7e55975b52147e30fd4efb13ba30340293d568a14ed7"
+    },
+    {
+      "bytes": 28128,
+      "input": "render/ggBootError.js",
+      "input_index": 28,
+      "sha256": "3718a2792258912f63383299766e487f01273aa31962c5550c1566301e245a48"
+    },
+    {
+      "bytes": 2439391,
+      "input": "render/index.js",
+      "input_index": 29,
+      "sha256": "6117cc37caac225a80eb459634c92c61a8628ed932e34db3edf9b66b31b011f5"
+    },
+    {
+      "bytes": 5671,
+      "input": "render/macroEditor.js",
+      "input_index": 30,
+      "sha256": "dbfc00db84b88133506088eba81c7e5a3092908f43fa2cb9408d83f6a81828e1"
+    },
+    {
+      "bytes": 20064,
+      "input": "render/rightClickOverlay.js",
+      "input_index": 31,
+      "sha256": "76f7e95753a846a578687ec639be8b8c3e3206d72eef28ff86eb4f4611746755"
+    },
+    {
+      "bytes": 35116,
+      "input": "render/trayOverlay.js",
+      "input_index": 32,
+      "sha256": "7918a8bd5560be6055c3fedc2bffea28ff8cd998fe2a503df7d0823db33c36b8"
+    }
+  ],
+  "notes": [],
+  "originals_truncated": false,
+  "outputs": [
+    {
+      "from": "render/122.js",
+      "kind": "pretty",
+      "path": "pretty/render/122.js",
+      "rewrites": 0,
+      "sha256": "1121af8e1aa1fded860f88c990cebff0a88d9a4a847ead7d490c9f96317fc213"
+    },
+    {
+      "from": "render/136.js",
+      "kind": "pretty",
+      "path": "pretty/render/136.js",
+      "rewrites": 0,
+      "sha256": "fdc8553abc328708fa841838ed72cc0cffe7fec89f4dc045a42bea64391125a8"
+    },
+    {
+      "from": "render/147.js",
+      "kind": "pretty",
+      "path": "pretty/render/147.js",
+      "rewrites": 0,
+      "sha256": "cb1ef7337dd38544eb279240142f39394b9947f348b9d723ca71bbc45de4eda1"
+    },
+    {
+      "from": "render/157.js",
+      "kind": "pretty",
+      "path": "pretty/render/157.js",
+      "rewrites": 0,
+      "sha256": "09cf549104646ad3872c5c55b7b0338b498c0fe09208a16bd2bc3ca121b58a3f"
+    },
+    {
+      "from": "render/166.js",
+      "kind": "pretty",
+      "path": "pretty/render/166.js",
+      "rewrites": 0,
+      "sha256": "f7ab8cd955a3cdc07c7c46c6c6b70e975d1ff519310a45ffaadd996ea53c26ea"
+    },
+    {
+      "from": "render/249.js",
+      "kind": "pretty",
+      "path": "pretty/render/249.js",
+      "rewrites": 0,
+      "sha256": "b9da821ba023731c8d640bd7c8b80756281b496d909e2a7103abc77c2313a78b"
+    },
+    {
+      "from": "render/301.js",
+      "kind": "pretty",
+      "path": "pretty/render/301.js",
+      "rewrites": 0,
+      "sha256": "3275f45c859fcd6abe96a14afce608d8022e30c11b48c113033c592865d62a57"
+    },
+    {
+      "from": "render/331.js",
+      "kind": "pretty",
+      "path": "pretty/render/331.js",
+      "rewrites": 0,
+      "sha256": "7348451e70857b3bae9b535b0cb33efcdf6b41acde6af83736c178154c697ff8"
+    },
+    {
+      "from": "render/390.js",
+      "kind": "pretty",
+      "path": "pretty/render/390.js",
+      "rewrites": 0,
+      "sha256": "5d9076521e7e46803c8316e83df292ad8a61b5fea292d7e35341420a1ea470e0"
+    },
+    {
+      "from": "render/498.js",
+      "kind": "pretty",
+      "path": "pretty/render/498.js",
+      "rewrites": 0,
+      "sha256": "1f88323e5892fd2783eed754ac8948c34f5256aa487db5f27ad8bb8306a33c2c"
+    },
+    {
+      "from": "render/513.js",
+      "kind": "pretty",
+      "path": "pretty/render/513.js",
+      "rewrites": 0,
+      "sha256": "7761c6c9fd0b5d14b91fdb2c38b9812939314c8c6085af6837c94c5775b3345d"
+    },
+    {
+      "from": "render/528.js",
+      "kind": "pretty",
+      "path": "pretty/render/528.js",
+      "rewrites": 0,
+      "sha256": "5b6f7ec4adbe7fd4a28a22cbb8de652a63b18530cfb1e8114549842f1c9f4263"
+    },
+    {
+      "from": "render/542.js",
+      "kind": "pretty",
+      "path": "pretty/render/542.js",
+      "rewrites": 0,
+      "sha256": "a554511cdeb0785ffc7caa5cef3fdb4551e388f90136492be99c9ffb55eb7bad"
+    },
+    {
+      "from": "render/549.js",
+      "kind": "pretty",
+      "path": "pretty/render/549.js",
+      "rewrites": 0,
+      "sha256": "44c3437897609145e36df1d205d10b1eb611b59d20dfb9a502ddbe4979636574"
+    },
+    {
+      "from": "render/556.js",
+      "kind": "pretty",
+      "path": "pretty/render/556.js",
+      "rewrites": 0,
+      "sha256": "b4af06f6971ea92db27a7361433061641dc3e15e4c249e483367ef7f208779b7"
+    },
+    {
+      "from": "render/561.js",
+      "kind": "pretty",
+      "path": "pretty/render/561.js",
+      "rewrites": 0,
+      "sha256": "dd70983c895b5468cb5c57a8f4ec3f0b0272ab255e8ccb642bcd75e96583edb7"
+    },
+    {
+      "from": "render/645.js",
+      "kind": "pretty",
+      "path": "pretty/render/645.js",
+      "rewrites": 0,
+      "sha256": "4dcbf83c17d43654e8b4e28a1fa1dc7012f93d4314746cbe86df05613a8f2184"
+    },
+    {
+      "from": "render/68.js",
+      "kind": "pretty",
+      "path": "pretty/render/68.js",
+      "rewrites": 0,
+      "sha256": "bd26691c884d61879433639fc2496cb2fed3c902091b9586b6d7b8133c42e30d"
+    },
+    {
+      "from": "render/683.js",
+      "kind": "pretty",
+      "path": "pretty/render/683.js",
+      "rewrites": 0,
+      "sha256": "58734822364b19d915bfd99e3ffb528e1517d28dd030e14ae0e33b9ed3b24514"
+    },
+    {
+      "from": "render/706.js",
+      "kind": "pretty",
+      "path": "pretty/render/706.js",
+      "rewrites": 0,
+      "sha256": "a5fd2cf573f3fd7893895f2f47f2db141a62fb0dc4d366e120a5c456d07d53a4"
+    },
+    {
+      "from": "render/835.js",
+      "kind": "pretty",
+      "path": "pretty/render/835.js",
+      "rewrites": 0,
+      "sha256": "8b8594c4bc9d5e32653aaa5adddae1989581d2fb6f73b5f5b0cc60dabd94c375"
+    },
+    {
+      "from": "render/836.js",
+      "kind": "pretty",
+      "path": "pretty/render/836.js",
+      "rewrites": 0,
+      "sha256": "f2f09b7447071f8f73d20c0e05efb1f1a55aac74a6b9f324c4de7bbb99b7d90a"
+    },
+    {
+      "from": "render/871.js",
+      "kind": "pretty",
+      "path": "pretty/render/871.js",
+      "rewrites": 0,
+      "sha256": "81d32af1c6d12a71a81f3a4fec9027ab87988052de8903ebc2cd93489501016f"
+    },
+    {
+      "from": "render/918.js",
+      "kind": "pretty",
+      "path": "pretty/render/918.js",
+      "rewrites": 0,
+      "sha256": "ed3a0bd623c241dd3b9c20008c0a41b2a81995b0a9d251596fd9a39b9366409e"
+    },
+    {
+      "from": "render/923.js",
+      "kind": "pretty",
+      "path": "pretty/render/923.js",
+      "rewrites": 0,
+      "sha256": "bac8fe20d2f61d76a90aeed6405d770fd78a4ab67f9479ad3ba436e94c889aa3"
+    },
+    {
+      "from": "render/993.js",
+      "kind": "pretty",
+      "path": "pretty/render/993.js",
+      "rewrites": 0,
+      "sha256": "af4862655245f5b9bd4279d8de9975627d705b14098d917506a5da4e19371ed6"
+    },
+    {
+      "from": "render/about.js",
+      "kind": "pretty",
+      "path": "pretty/render/about.js",
+      "rewrites": 0,
+      "sha256": "f656f1e7709378bd12a99c12366caa9b0590ea531fc67cf42fef4656366726fc"
+    },
+    {
+      "from": "render/deviceConfig.js",
+      "kind": "pretty",
+      "path": "pretty/render/deviceConfig.js",
+      "rewrites": 0,
+      "sha256": "c05d115b7a5c64c9dac8b25799e4bf532b0ec82dcff31e3260d73e5c2a141af7"
+    },
+    {
+      "from": "render/ggBootError.js",
+      "kind": "pretty",
+      "path": "pretty/render/ggBootError.js",
+      "rewrites": 0,
+      "sha256": "cb8dc59d7f9fbd1be6a808ca0e83ad8fa9e9b845bd7f9f2451a6cc62582af9e0"
+    },
+    {
+      "from": "render/index.js",
+      "kind": "pretty",
+      "path": "pretty/render/index.js",
+      "rewrites": 0,
+      "sha256": "79ebaa1117260af79f538cda32a3bd0fbc6c5d53e6c6289429de896281e2aa31"
+    },
+    {
+      "from": "render/macroEditor.js",
+      "kind": "pretty",
+      "path": "pretty/render/macroEditor.js",
+      "rewrites": 0,
+      "sha256": "fa0afa1e04f4dfbc194a7f3e20beb6a1966a1d870ed3f9ccd00cc66cf2ac773a"
+    },
+    {
+      "from": "render/rightClickOverlay.js",
+      "kind": "pretty",
+      "path": "pretty/render/rightClickOverlay.js",
+      "rewrites": 0,
+      "sha256": "c19db8700a118b1d9ac0480bbeb83c256ae8005aecb11e3f5e6e8a16531f5c0b"
+    },
+    {
+      "from": "render/trayOverlay.js",
+      "kind": "pretty",
+      "path": "pretty/render/trayOverlay.js",
+      "rewrites": 0,
+      "sha256": "40c9bd74da459281523619c70bd56aac86e8cd693e0e464d7c9fc01c28388b58"
+    }
+  ],
+  "rewrite_level": "none",
+  "version": 1
+}

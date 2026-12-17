@@ -1,0 +1,2 @@
+C:\PROGRA~1\SteelSeries\GG\html\successful_auth.html
+C:\PROGRA~1\SteelSeries\GG\html\unsuccessful_auth.html

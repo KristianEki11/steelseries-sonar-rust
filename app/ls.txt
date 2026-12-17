@@ -1,0 +1,156 @@
+deviceConfig.sonar.audioSettingsBanner	Configure your audio settings in #SONAR#
+deviceConfig.sonar.hyperLinkBanner	Start using Sonar now!
+deviceConfig.sonar.micBanner	Get full control over your gaming and streaming audio when using your microphone with Sonar.
+deviceConfig.sonar.permaLinkBanner	Get full control over your gaming and chat audio when using your headset for PC gaming with Sonar.
+deviceConfig.sonar.pill.description	Switch to Sonar for advanced audio controls
+deviceConfig.sonar.pill.link	Go to Sonar
+gg.appRightClick.dialog.unpinSonar	Sonar will be unpinned, but will continue running and controlling your audio in the background. You can continue to access Sonar in the app tray.
+gg.appsTray.sonar.description	Unlock pro-level audio, EQ presets, AI Noise Cancellation and more.
+gg.audioLite.tooltip.description	For a simpler setup, you can turn Sonar off and still use audio presets and ChatMix in Engine.
+gg.settings.autoFlatten.disableModalDescription	Disabling the auto-flatten EQ setting may cause audio processing issues. While turned off, you will no longer receive notifications about conflicts between Engine and Sonar.
+gg.settings.autoFlatten.label	Automatically flatten 2.4gHz equalizer while Sonar is enabled to avoid audio conflict.
+gg.settings.engineAdvancedFeature.disableModalDescription	Disabling Engine advanced features will prevent ChatMix and other advanced controls from working in Engine. To restore ChatMix, turn this option back on or use Sonar.
+gg.settings.engineAdvancedFeature.label	Use advanced audio features like ChatMix directly in Engine. Turn this off to keep the old behavior, where ChatMix and other advanced controls remain in Sonar.
+gg.settings.services.sonar.description	Activate or deactivate Sonar. When enabled, Sonar controls ChatMix and other advanced audio features
+gg.settings.services.sonar.disableModal.cancelButton	Cancel
+gg.settings.services.sonar.disableModal.confirmButton	Turn Off
+gg.settings.services.sonar.disableModal.text	Are you sure you want to disable Sonar?
+gg.settings.services.sonar.disableModal.title	DISABLE SONAR?
+gg.settings.services.sonar.label	Sonar
+gg.settings.services.sonar.loadingText.turningOff	Turning Sonar off...
+gg.settings.services.sonar.loadingText.turningOn	Turning Sonar on...
+gg.welcomeModal.sonar.description	Customize your game audio to get the most out of your game.
+gg.welcomeModal.sonar.mainTitle	Hear behind enemy lines
+gg.welcomeModal.sonar.subTitle	Amplify or reduce specific in-game sounds to hear real-time footsteps.
+gg.whatsNewModal.sonarCTA	Open Sonar
+gg.whatsNewModal.v28.sonarFeature1	Mixer design just got cleaner. We noticed that you didn’t use target device and levels that often, so we placed it in a menu that you can reveal by clicking the cog icon for each audio stream.
+gg.whatsNewModal.v28.sonarFeature2	All your audio is now Hi-Res for even better sound! Game and Chat are 24 bit-96KHz and Microphone is 24bit-48Hz)
+gg.whatsNewModal.v28.sonarFeature3	New game presets for a improved cinematic experience: World of Warcraft, Brawlhalla, Lost Ark, Ark survival evolved, Valheim, Genshin Impact, War Thunder, Fall Guys, Elden Ring, Monster Hunter World, Monster Hunter Rise, Raft, Sea of Thieves and Rocket League.
+gg.whatsNewModal.v28.sonarFeature4	Preset search for both game, chat and mic. Simply click the drop down and type to search.
+gg.whatsNewModal.v28.sonarFeature5	Spatial audio is now available for all you who prefer using speakers while gaming. Toggle between headset or speakers in the Spatial Audio settings widget.
+gg.whatsNewModal.v28.sonarFeature6	When you unplug your primary audio device, Sonar will now fallback to your next available device.
+gg.whatsNewModal.v28.sonarIntro1	This past month we've shipped a bunch of updates to improve your sound quality and give you more choice in presets, see below for details. 
+gg.whatsNewModal.v28.sonarIntro2	We also want to say thank you for the overwhelming positive feedback we’ve received from all of you 🎉. We can’t believe that hundreds of thousands of gamers have begun using Sonar every day. More is coming, stay tuned.
+homepage.sonarStreamerOptIn.BetaInfo1	Streaming games occasionally or regularly. (No pressure, no need to be a PRO)
+homepage.sonarStreamerOptIn.BetaInfo2	Willing to share feedback in surveys and on Discord.
+homepage.sonarStreamerOptIn.ClickBelowLabelSonarActive	If that sounds like you click below.
+homepage.sonarStreamerOptIn.ClickBelowLabelSonarInactive	Please active Sonar first and come back to activate your beta.
+homepage.sonarStreamerOptIn.Description	We are building something exciting for our streamer community. We are looking for people to test our beta who are :
+homepage.sonarStreamerOptIn.OptInButtonLabelSonarActive	Join BETA
+homepage.sonarStreamerOptIn.OptInButtonLabelSonarInactive	Activate Sonar
+homepage.sonarStreamerOptIn.Title1	Sonar streamer mode
+homepage.sonarStreamerOptIn.Title2	beta activation
+loadouts.audioConflict.autoFixHeader	Auto-fix Engine vs. Sonar audio conflict
+loadouts.audioConflict.banner1	Engine vs. Sonar Audio Conflict:
+loadouts.audioConflict.content	Sonar and Engine equalizers are currently conflicting. GG will automatically set the Engine on-device 2.4gHz equalizer to ‘Flat’ while Sonar is enabled.
+loadouts.audioConflict.ignoreContent	Dismissing this notification will not resolve the Engine 2.4gHz and Sonar Game VAD audio processing issue. 
+loadouts.audioConflict.ignoreHeader	Engine vs Sonar audio conflict
+loadouts.onboardingModal.presetsStep.sonarToggle.description	EQ presets are designed by sound engineers with input from pro players and game developers to give you a leg up on the competition. 
+loadouts.onboardingModal.presetsStep.sonarToggle.title	Sonar game equalizers
+loadouts.preset.tooltip.sonar	Sonar EQ Preset
+loadouts.prismCard.tooltipText	While auto-assign will work for the majority of games, some titles do not support auto-assignment. Please ensure you’ve selected your preferred Sonar game EQ preset.
+loadouts.settings.presets.autoApplyPresets.sonar.description	EQ presets are designed by sound engineers with input from pro players and game developers to give you a leg up on the competition.
+loadouts.settings.presets.autoApplyPresets.sonar.title	Sonar game presets
+loadouts.settings.shortcuts.moreDetails	Define your keybinds for deploying QuickSet profiles. Shortcuts can use modifiers like Ctrl, Shift, Alt or a single key press. If Moments and/or Sonar is on please be mindful not to set the same shortcuts.
+loadouts.sonar.fixDefaultDeviceBanner.actionLabel	Fix it
+loadouts.sonar.fixDefaultDeviceBanner.message	Sonar not set as Windows default device:
+loadouts.sonar.isntFullySetUp.engine	Keep using Engine only
+loadouts.sonar.isntFullySetUp.message	Sonar isn't fully set up yet.
+loadouts.sonar.isntFullySetUp.or	or
+loadouts.sonar.isntFullySetUp.sonar	Finish the setup
+loadouts.sonar.noSubApp.enableSubApp	Turn on Sonar
+loadouts.sonar.targetDeviceBanner.actionLabel	Switch it
+loadouts.sonar.targetDeviceBanner.message	Not currently set as Sonar device:
+loadouts.sonar.targetDeviceModal.bothOption	Switch both output and input
+loadouts.sonar.targetDeviceModal.contentTitle	Your device #DEVICE_NAME# is not selected in Sonar. We recommend you switch it for the most optimal experience.
+loadouts.sonar.targetDeviceModal.dismissCheckbox	Dismiss for 30 days
+loadouts.sonar.targetDeviceModal.modalTitle	Device not configured for Sonar
+loadouts.sonar.targetDeviceModal.onlyInputOption	Switch input only
+loadouts.sonar.targetDeviceModal.onlyOutputOption	Switch output only
+loadouts.sonarCard.gamePreset	Game preset
+loadouts.sonarCard.noFavorites	No favorites
+loadouts.sonarCard.plainTooltip.title	Sonar PC Audio Suite
+loadouts.sonarCard.richTooltip.text	Keep audio settings on your PC for advanced control: ChatMix, presets, ClearCast AI noise reduction, audio mixer, spatial audio and more. Ideal when you game on PC and want fast tweaks mid‑match.
+loadouts.sonarCard.richTooltip.title	Powerful PC Audio
+login.modal.subtitle	Use your SteelSeries account to access Moments, Sonar, game giveaways and more.
+login.skipSignupModal.content	You need a registered SteelSeries account to create gameplay clips with Moments, customize your audio with Sonar or get access to the latest game giveaways.
+login.skipSignupModal.contentNoMoments	You need a registered SteelSeries account to use Moments, Sonar or access game giveaways.
+onboardingPrompt.headsetTemplate.activateSonar	Activate Sonar
+onboardingPrompt.headsetTemplate.pcGamingDescription	Tailored for PC gaming, Sonar enhances your in-game sound for precision hearing, from the softest footsteps to the most chaotic battles.
+soundstage.actions.auxDeviceSwitch	Sonar Aux Device switch
+soundstage.actions.chatDeviceSwitch	Sonar Chat Device switch
+soundstage.actions.chatMixChat	Sonar ChatMix Chat
+soundstage.actions.chatMixGame	Sonar ChatMix Game
+soundstage.actions.gameDeviceSwitch	Sonar Game Device switch
+soundstage.actions.masterMute	Sonar Master Mute
+soundstage.actions.masterVolumeDown	Sonar Master Volume Down
+soundstage.actions.masterVolumeUp	Sonar Master Volume Up
+soundstage.actions.mediaDeviceSwitch	Sonar Media Device switch
+soundstage.actions.micDeviceSwitch	Sonar Mic Device switch
+soundstage.actions.micMute	Sonar Mic Mute
+soundstage.alertBanner.vadStatus.alertText	Set Sonar devices as your default audio devices in your windows sound settings.
+soundstage.configurations.importModal.fetchConfigErrorMessage1	Oops, this file was not handled with care and it cannot be imported into Sonar
+soundstage.configurations.importModal.updateGGErrorMessage	Please update GG as the configuration you're attempting to import was made on a more recent version of Sonar
+soundstage.confirmationPage.nudgeMessage.completeOnboardingToImport	Complete Sonar onboarding to import your preset
+soundstage.confirmationPage.nudgeMessage.turnOnToImport	Turn on Sonar to import your preset
+soundstage.deviceManager.backupDeviceSwitch.auto.description	Sonar will handle your devices like a pro ensuring an endless audio experience!
+soundstage.deviceManager.backupDeviceSwitch.description.auto	Auto: Sonar will automatically switch to the next available device if your current one is disconnected for any reason.
+soundstage.deviceManager.backupDeviceSwitchOnBoot.description	When booting up/rebooting the PC if previous playback device is unavailable Sonar will switch to the highest priority device that is available from the device priority list below
+soundstage.deviceRouting.infoTooltip	#APPNAME# might not allow Sonar to change the audio settings. If needed, adjust the audio settings directly within #APPNAME#
+soundstage.deviceRouting.warningTooltip	#APPNAME# didn't allow Sonar to change the audio settings. Adjust the audio settings directly within #APPNAME#
+soundstage.discord.join.caption	Join Sonar Discord server
+soundstage.importConfigAlerts.activateSonarToImportTitle	Configuration cannot be imported
+soundstage.importConfigAlerts.loginToImport	Please log in to continue importing the Sonar configuration
+soundstage.information.appRouting.description.info2	Some apps like Discord and Teams require audio routing in their sound settings, select a Sonar Virtual Audio Device as an output.
+soundstage.information.quickset.description.info1	With QuickSet, Sonar now auto-detects your games and loads presets instantly.
+soundstage.information.quickset.description.info3	2. Associate your Sonar presets—then let GG do the rest !
+soundstage.information.routing.description.deviceRoutingStep	3. Click on the button ‘App to device routing’ select your app and assign ‘Steelseries Sonar - Media’ or ‘Steelseries Sonar - Aux’ as Output device.
+soundstage.loading.errorPage.loadingFailed	Unable to start Sonar. Please retry
+soundstage.loading.errorPage.missingFiles	Looks like some Sonar files are missing. Please download and reinstall GG without uninstalling to preserve your settings and presets.
+soundstage.loading.errorPage.multipleInstance	Multiple Sonar instances are running at the same time. Please close extra ones and retry
+soundstage.loading.errorPage.unexpectedKill	Sonar was closed unexpectedly. Please retry
+soundstage.loading.firstLoading.bootingUp	Sonar booting up faster than you can say GG
+soundstage.loading.funFact.unbeataleSound	Sonar: The cheat code for unbeatable sound!
+soundstage.loading.proTip.audioSpot	Experiment with Sonar's presets to find your audio sweet spot.
+soundstage.loading.proTip.clearCast	Activate Sonar's ClearCast Ai noise-cancellation to make your voice shine amidst the chaos.
+soundstage.loading.proTip.compressor	Sonar's audio compressor prevents volume spikes and distortion for balance your voice.
+soundstage.loading.proTip.fineTune	Use Sonar's mixer to fine-tune sound levels for every gaming setup.
+soundstage.loading.proTip.immersion	Maximize audio immersion: Sonar's Spatial sound feature is your best friend.
+soundstage.loading.proTip.noiseGate	Sonar's Noise Gate feature helps maintain a clean audio signal by eliminating static noises.
+soundstage.onboarding.devicesSelection.description	Setup your playback and input device and start using Sonar
+soundstage.onboarding.fallback.description	Sonar will automatically select the next available device if your current one is disconnected for any reason.
+soundstage.onboarding.fallback.setting.enabled.tip.description	Sonar will handle your devices like a pro—ensuring an endless audio experience!
+soundstage.onboarding.intro.description	Setup your output and input devices and start using Sonar
+soundstage.onboarding.steelseries.optimizing.label	Setting Sonar up...
+soundstage.onboarding.steelseries.optimizing.steps.boot	Booting up Sonar
+soundstage.settings.fallback.autoFallback.description	If your current playback device is unplugged or becomes unavailable, Sonar will seamlessly switch to the next available device placed highest in the priority list below.
+soundstage.settings.fallback.autoFallbackBoot.description	When booting up/rebooting the PC if previous playback device is unavailable Sonar will switch to the highest priority device that is available from the device priority list below
+soundstage.settings.fallback.description	Manage the behavior of the backup system when your primary playback device becomes unavailable. Sonar will seamlessly switch to the next available audio device.#EOL#This feature is not available in streamer mode
+soundstage.settings.fallback.priorityList.description	If the current device becomes unavailable, Sonar will pick the next one in line, as shown. Devices that are greyed out are currently not connected or unavailable.
+soundstage.settings.overlays.description	Turn on & off overlays to notify you that Sonar is working in the background.
+soundstage.settings.overlays.displayToggle.description	Sonar will display an animation to let you know that an event has taken place.
+soundstage.settings.shortcuts.description	Define your keybinds for Sonar. Shortcuts can use modifiers like Ctrl, Shift, Alt or a single key press. If Moments is on please be mindful not to set the same shortcuts.
+soundstage.settings.shortcuts.headline	Sonar shortcuts
+soundstage.sonarAudio	Sonar Audio
+soundstage.soundstageDisabledToolTip	Sonar is off
+soundstage.splash.content.2.description	Don’t be limited to tweaking all your sound or nothing at all. Use Sonar to tune your game and chat app audio independently for optimized in-game sound and crystal-clear comms.
+soundstage.splash.header.description	Pinpoint your enemy’s location long before you see them with Sonar, a breakthrough in gaming sound that trains you to hear the unheard.
+soundstage.streamMixerOnboarding.slide4.subTitle	Sonar supports all the streaming software on the market.
+soundstage.targetDeviceModal.contentTitle	Your device #DEVICE_NAME# is not selected in Sonar. We recommend you switch it for the most optimal experience.
+soundstage.targetDeviceModal.modalTitle	Device not configured for Sonar
+soundstage.turnOffSonar	Turn off Sonar
+soundstage.turnOnSonar	Turn on Sonar
+soundstage.updateFirmwareModal.description	Sonar requires that your headset is updated to ensure an amazing experience.  Please click on 'Update' button below and you will be navigated to Engine, where you can update the firmware on your headset.
+soundstage.updateFirmwareModal.title	One thing before we get Sonar started
+widgets.autoFlattenEQ.sonarAndEQSettings	Sonar & EQ Settings
+widgets.autoFlattenEQ.sonarHandlingEQLongText	Sonar is handling EQ right now and your on-device 2.4 GHz EQ isn’t flat. Flatten to avoid conflicts.
+widgets.autoFlattenEQ.sonarHandlingEQShortText	Sonar is handling EQ right now.
+widgets.enableSonarBanner.buttonText	Enable Sonar
+widgets.enableSonarBanner.description	Crush the competition with Sonar's ChatMix, AI noise cancellation, and precision sound mixer.
+widgets.enableSonarBanner.goBeyondTitle	Go beyond Engine with Sonar
+widgets.enableSonarBanner.switchToSonarDescription	Need more control? Switch to Sonar to get an advanced mixer, spatial audio, and streamer-focused tools for pro‑level audio
+widgets.enableSonarBanner.title	Unlock Pro-Level Audio
+widgets.equalizer.sonarEnabled	Equalizer is disabled when Sonar is active
+widgets.sonarCallToAction.message	Pinpoint your enemy's location long before you see them with Sonar, a breakthrough in gaming sound that trains you to hear what matters most.
+widgets.subAppActionsBinding.description	Dial 2 and Button 2 will revert to default behavior (Headphone/Line out - volume, and Headphone/Line out - mute) while Sonar is in Gamer Mode.
+matches 155

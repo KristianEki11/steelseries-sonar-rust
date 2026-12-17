@@ -1,0 +1,11 @@
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples
+C:\ProgramData\SteelSeries\GG\apps\sonar\db
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\Chat.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\chatCapture
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\Chat_Noisy.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\Gaming.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\Movie.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\Music.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\VirtualSurround.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\audio_samples\chatCapture\record.ogg
+C:\ProgramData\SteelSeries\GG\apps\sonar\db\database.db

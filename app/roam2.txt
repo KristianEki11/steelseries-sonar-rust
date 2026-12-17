@@ -1,0 +1,362 @@
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\blob_storage
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local State
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\lockfile
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Preferences
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\SharedStorage
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\SharedStorage-wal
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\VideoDecodeStats
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\WebStorage
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\blob_storage\835c7c09-a633-48f2-aa47-1650078f46bd
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\data_0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\data_1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\data_2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\data_3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000002
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000003
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000004
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000005
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000006
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000007
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000008
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000009
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00000f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000010
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000011
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000017
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000018
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000019
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00001a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00001b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00001c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000020
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000021
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000022
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000023
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00002d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00002e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000035
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000037
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000038
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00003a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000047
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000048
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000049
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00004f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000050
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000051
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000052
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000053
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000054
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000055
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000056
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00005f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000061
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000062
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000063
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000064
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000065
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000066
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000069
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00006c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00006e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000073
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000075
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000076
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000078
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000079
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00007a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00007b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00007f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000080
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000081
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000082
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000083
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000084
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000085
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000086
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00008b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00008c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00008d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00008e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00008f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000090
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000091
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000092
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000093
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000094
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000095
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000096
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000097
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000098
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000099
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00009f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a5
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000a6
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ac
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ad
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ae
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000af
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b4
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b5
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b6
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b7
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b8
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000b9
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ba
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000bb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000bc
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000bd
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000be
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000bf
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c4
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c5
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c6
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000c7
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000cd
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ce
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000d9
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000da
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000db
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000dd
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e4
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e5
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e6
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e7
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e8
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000e9
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ea
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000eb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ec
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f4
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f5
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f6
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f7
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f8
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000f9
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000fa
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000fb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000fc
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000fd
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_0000ff
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000100
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000102
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000103
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000104
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000105
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000106
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000107
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000108
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000109
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00010a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00010b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00010c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000111
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000112
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000113
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000114
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000115
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000116
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000117
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00011b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00011c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00011d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00011e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00011f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000120
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000121
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000122
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000123
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000124
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000125
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000126
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000127
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000128
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000129
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00012f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000130
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000131
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000132
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000133
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000134
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000135
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000136
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000137
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000138
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000139
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00013f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000140
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000141
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000142
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000143
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000144
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000146
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000147
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000149
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014b
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00014f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000150
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000151
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000152
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000153
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000154
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000155
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000156
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000158
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000159
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00015a
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00015c
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00015d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00015e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00015f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000160
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000161
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000162
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000163
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000164
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000165
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000167
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_000169
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00016d
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00016e
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\f_00016f
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Cache\Cache_Data\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\js
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\wasm
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\js\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\js\index-dir
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\js\index-dir\the-real-index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\wasm\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\wasm\index-dir
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Code Cache\wasm\index-dir\the-real-index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache\data_0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache\data_1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache\data_2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache\data_3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnGraphiteCache\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache\data_0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache\data_1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache\data_2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache\data_3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\DawnWebGPUCache\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache\data_0
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache\data_1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache\data_2
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache\data_3
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\GPUCache\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.blob
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.blob\1
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.blob\1\00
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.blob\1\00\7
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\000011.log
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\000013.ldb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\CURRENT
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\000003.log
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\CURRENT
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Local Storage\leveldb\MANIFEST-000001
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\cedaef82-3b13-43d7-b497-2798f14977fc.tmp
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\Cookies
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\Cookies-journal
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\Network Persistent State
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\NetworkDataMigrated
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\TransportSecurity
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\Trust Tokens
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Network\Trust Tokens-journal
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\000004.log
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\000005.ldb
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\CURRENT
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Session Storage\MANIFEST-000001
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\cache
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\db
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\db-journal
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\cache\index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\cache\index-dir
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\Shared Dictionary\cache\index-dir\the-real-index
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\000003.log
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\CURRENT
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\MANIFEST-000001
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\000003.log
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\CURRENT
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\shared_proto_db\metadata\MANIFEST-000001
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\VideoDecodeStats\LOCK
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\VideoDecodeStats\LOG
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\VideoDecodeStats\LOG.old
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\WebStorage\QuotaManager
+C:\Users\KristianEki\AppData\Roaming\steelseries-gg-client\WebStorage\QuotaManager-journal

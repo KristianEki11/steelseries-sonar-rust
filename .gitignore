@@ -1,5 +1,14 @@
 app/target/
 app/dist/
+app/.inspect/
+app/shots/
+app/*.txt
+app/*.err
+app/*.json
+app/tools/*.js
+app/tools/*.mjs
+app/tools/*.json
+app/tools/gg_cap.ps1
 *.pdb
 capture/
 reference/

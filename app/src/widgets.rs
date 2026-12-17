@@ -40,7 +40,7 @@ fn handle_slider_interaction(
     max: f32,
     default_reset: f32,
     quantize_step: Option<f32>,
-    wheel_step: f32,
+    _wheel_step: f32,
 ) {
     let span = (max - min).max(f32::EPSILON);
     let travel = if vertical {
@@ -133,37 +133,6 @@ fn handle_slider_interaction(
         }
     }
 
-    if response.hovered() {
-        let scroll_y = ui.ctx().input(|i| {
-            if i.raw_scroll_delta.y.abs() > 0.1 {
-                i.raw_scroll_delta.y
-            } else {
-                i.smooth_scroll_delta.y
-            }
-        });
-        if scroll_y.abs() > 0.1 {
-            ui.ctx().input_mut(|i| {
-                i.smooth_scroll_delta.y = 0.0;
-                i.raw_scroll_delta.y = 0.0;
-            });
-            let shift = ui.input(|i| i.modifiers.shift);
-            let mult = if shift { 5.0 } else { 1.0 };
-            let notches = if scroll_y.abs() >= 25.0 {
-                (scroll_y / 45.0).round().clamp(-5.0, 5.0)
-            } else {
-                scroll_y.signum()
-            };
-            let mut next = (*value + notches * wheel_step * mult).clamp(min, max);
-            if let Some(step) = quantize_step {
-                next = quantize_step_value(next, min, max, step);
-            }
-            if (*value - next).abs() > 1e-6 {
-                *value = next;
-                response.mark_changed();
-            }
-        }
-    }
-
     if response.has_focus() {
         let (inc, dec, shift) = ui.input(|i| {
             (
@@ -181,7 +150,7 @@ fn handle_slider_interaction(
         };
         if dir != 0.0 {
             let mult = if shift { 5.0 } else { 1.0 };
-            let mut next = (*value + dir * wheel_step * mult).clamp(min, max);
+            let mut next = (*value + dir * _wheel_step * mult).clamp(min, max);
             if let Some(step) = quantize_step {
                 next = quantize_step_value(next, min, max, step);
             }

@@ -114,9 +114,15 @@ pub fn audio_sample_path(filename: &str) -> Option<PathBuf> {
     p.is_file().then_some(p)
 }
 
-/// Find `Sonar.APOAPI.dll` either in bundled `runtime/drivers/apoDriverPackage/`
-/// or via Windows COM DriverStore registration in HKCR.
+/// Find `Sonar.APOAPI.dll` via Windows COM DriverStore registration in HKCR first,
+/// falling back to the bundled `runtime/drivers/apoDriverPackage/`.
 pub fn find_apoapi_dll() -> Option<PathBuf> {
+    if let Some(reg) = read_hkcr_default_string(CLSID_BASIC_CONTROL_INPROC)
+        .map(PathBuf::from)
+        .filter(|p| p.is_file())
+    {
+        return Some(reg);
+    }
     if let Some(rt) = locate_runtime_dir() {
         let bundled = rt
             .join("drivers")
@@ -126,14 +132,18 @@ pub fn find_apoapi_dll() -> Option<PathBuf> {
             return Some(bundled);
         }
     }
-    read_hkcr_default_string(CLSID_BASIC_CONTROL_INPROC)
-        .map(PathBuf::from)
-        .filter(|p| p.is_file())
+    None
 }
 
-/// Find `Sonar.APO.dll` either in bundled `runtime/drivers/apoDriverPackage/`
-/// or via Windows COM DriverStore registration in HKCR.
+/// Find `Sonar.APO.dll` via Windows COM DriverStore registration in HKCR first,
+/// falling back to the bundled `runtime/drivers/apoDriverPackage/`.
 pub fn find_apo_dll() -> Option<PathBuf> {
+    if let Some(reg) = read_hkcr_default_string(CLSID_MIC_APO_INPROC)
+        .map(PathBuf::from)
+        .filter(|p| p.is_file())
+    {
+        return Some(reg);
+    }
     if let Some(rt) = locate_runtime_dir() {
         let bundled = rt
             .join("drivers")
@@ -143,16 +153,12 @@ pub fn find_apo_dll() -> Option<PathBuf> {
             return Some(bundled);
         }
     }
-    read_hkcr_default_string(CLSID_MIC_APO_INPROC)
-        .map(PathBuf::from)
-        .filter(|p| p.is_file())
+    None
 }
 
 /// Check whether Sonar VAD endpoints and APO DLLs are available on this machine.
 pub fn check_driver_status() -> DriverStatus {
-    let vad_present = crate::store::wasapi::enumerate_snapshot()
-        .map(|s| s.endpoints.iter().any(|e| e.is_vad))
-        .unwrap_or(false);
+    let vad_present = crate::store::wasapi::has_installed_sonar_vad();
     let apo_loadable = find_apoapi_dll().is_some();
     let bundled_dir = locate_runtime_dir().map(|r| r.join("drivers"));
     DriverStatus {
@@ -182,7 +188,7 @@ pub fn install_bundled_drivers() -> Result<(), String> {
 
     let ags_cmd = if ags_setup.is_file() {
         format!(
-            "if (-not (Get-PnpDevice -FriendlyName '*Sonar*' -ErrorAction SilentlyContinue)) {{ Start-Process -FilePath '{}' -WorkingDirectory '{}' -Wait }};",
+            "if (-not (Get-PnpDevice -Class AudioEndpoint -FriendlyName '*Sonar*' -ErrorAction SilentlyContinue)) {{ Start-Process -FilePath '{}' -WorkingDirectory '{}' -Wait }};",
             escape_ps(&ags_setup),
             escape_ps(&apo_dir)
         )
@@ -223,6 +229,14 @@ pub fn install_bundled_drivers() -> Result<(), String> {
             res.0
         ));
     }
+    for _ in 0..10 {
+        if crate::store::wasapi::has_installed_sonar_vad() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    crate::store::wasapi::sync_sonar_vad_visibility(false, false);
+    crate::store::wasapi::rebrand_sonar_vad_endpoints();
     Ok(())
 }
 

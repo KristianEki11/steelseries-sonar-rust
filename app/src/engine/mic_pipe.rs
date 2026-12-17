@@ -16,7 +16,7 @@ use std::time::{Duration, Instant};
 use windows::core::{GUID, HRESULT, HSTRING, PCSTR, PCWSTR};
 use windows::Win32::Foundation::{CloseHandle, FreeLibrary, HMODULE, S_OK, WAIT_OBJECT_0};
 use windows::Win32::Media::Audio::{
-    eCapture, IAudioCaptureClient, IAudioClient, IAudioRenderClient, IMMDevice,
+    eCapture, eRender, IAudioCaptureClient, IAudioClient, IAudioRenderClient, IMMDevice,
     IMMDeviceEnumerator, MMDeviceEnumerator, AUDCLNT_SHAREMODE_SHARED,
     AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
     AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY, DEVICE_STATE_ACTIVE, WAVEFORMATEX,
@@ -896,7 +896,7 @@ fn mic_pipe_loop(shared: Arc<SharedMicState>) {
             .map(|g| g.clone())
             .unwrap_or_default();
 
-        if cfg.input_device_id.is_empty() || cfg.output_device_id.is_empty() {
+        if cfg.input_device_id.is_empty() {
             thread::sleep(Duration::from_millis(120));
             continue;
         }
@@ -921,8 +921,11 @@ fn find_device_by_id(enumerator: &IMMDeviceEnumerator, id: &str) -> Result<IMMDe
         .map_err(|e| format!("GetDevice({id}) failed: {e}"))
 }
 
-fn find_mic_capture_vad_device(enumerator: &IMMDeviceEnumerator) -> Option<IMMDevice> {
-    let col = unsafe { enumerator.EnumAudioEndpoints(eCapture, DEVICE_STATE_ACTIVE) }.ok()?;
+fn find_vad_role3_in_flow(
+    enumerator: &IMMDeviceEnumerator,
+    flow: windows::Win32::Media::Audio::EDataFlow,
+) -> Option<IMMDevice> {
+    let col = unsafe { enumerator.EnumAudioEndpoints(flow, DEVICE_STATE_ACTIVE) }.ok()?;
     let count = unsafe { col.GetCount() }.unwrap_or(0);
     for idx in 0..count {
         let Ok(dev) = (unsafe { col.Item(idx) }) else {
@@ -930,13 +933,21 @@ fn find_mic_capture_vad_device(enumerator: &IMMDeviceEnumerator) -> Option<IMMDe
         };
         if let Ok(store) = unsafe { dev.OpenPropertyStore(STGM_READ) } {
             if let Ok(prop) = unsafe { store.GetValue(&PKEY_SS_VAD_ROLE) } {
-                if prop.to_string().trim() == "3" {
+                if u32::try_from(&prop).ok() == Some(3) || prop.to_string().trim() == "3" {
                     return Some(dev);
                 }
             }
         }
     }
     None
+}
+
+fn find_mic_capture_vad_device(enumerator: &IMMDeviceEnumerator) -> Option<IMMDevice> {
+    find_vad_role3_in_flow(enumerator, eCapture)
+}
+
+fn find_mic_render_vad_device(enumerator: &IMMDeviceEnumerator) -> Option<IMMDevice> {
+    find_vad_role3_in_flow(enumerator, eRender)
 }
 
 fn init_shared_client_48k_f32(
@@ -1010,7 +1021,12 @@ fn run_active_pipe(
             .map_err(|e| format!("MMDeviceEnumerator failed: {e}"))?;
 
     let in_dev = find_device_by_id(&enumerator, &cfg.input_device_id)?;
-    let out_dev = find_device_by_id(&enumerator, &cfg.output_device_id)?;
+    let out_dev = if cfg.output_device_id.is_empty() {
+        find_mic_render_vad_device(&enumerator)
+            .ok_or_else(|| "Mic VAD render endpoint is currently idle/hidden".to_string())?
+    } else {
+        find_device_by_id(&enumerator, &cfg.output_device_id)?
+    };
     let copy_dev = if !cfg.copy_device_id.is_empty() {
         find_device_by_id(&enumerator, &cfg.copy_device_id).ok()
     } else {

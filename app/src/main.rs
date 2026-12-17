@@ -2,8 +2,7 @@
 //! SteelSeries GG — Sonar rebuilt in Rust (`eframe`/`egui`).
 //!
 //! Launches directly into the Sonar audio mixer, channel DSP/EQ editors, and
-//! Sonar engine settings while hydrating presets read-only from `database.db`
-//! and syncing live with `SteelSeriesSonar.exe` when running.
+//! built-in native COM/WASAPI/SQLite audio engine.
 
 mod engine;
 mod model;
@@ -54,20 +53,26 @@ fn main() -> eframe::Result<()> {
         }
     }
 
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_inner_size(WINDOW_SIZE)
+        .with_min_inner_size(MIN_SIZE)
+        .with_decorations(false)
+        .with_resizable(true)
+        .with_title("SteelSeries GG — Sonar")
+        .with_active(shot_path.is_none())
+        .with_window_level(if shot_path.is_some() {
+            egui::WindowLevel::AlwaysOnBottom
+        } else {
+            egui::WindowLevel::Normal
+        })
+        .with_visible(shot_path.is_none());
+
+    if let Some(icon) = load_window_icon() {
+        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+    }
+
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size(WINDOW_SIZE)
-            .with_min_inner_size(MIN_SIZE)
-            .with_decorations(false)
-            .with_resizable(true)
-            .with_title("SteelSeries GG — Sonar")
-            .with_active(shot_path.is_none())
-            .with_window_level(if shot_path.is_some() {
-                egui::WindowLevel::AlwaysOnBottom
-            } else {
-                egui::WindowLevel::Normal
-            })
-            .with_visible(shot_path.is_none()),
+        viewport,
         ..Default::default()
     };
 
@@ -80,21 +85,31 @@ fn main() -> eframe::Result<()> {
             theme::configure_fonts(&cc.egui_ctx);
             theme::apply(&cc.egui_ctx);
             let is_shot = shotter.is_some();
-            let tray = if !is_shot {
-                crate::store::tray::SonarTray::install(cc.egui_ctx.clone())
-            } else {
-                None
-            };
             let mut app = SonarApp::new(
                 shotter,
-                tray,
+                None,
                 initial_tab,
                 mode_override,
                 !is_shot,
             );
+            if !is_shot {
+                let quit_hook = app.store.build_quit_hook();
+                app.tray = crate::store::tray::SonarTray::install(cc.egui_ctx.clone(), quit_hook);
+            }
             app.store.set_repaint_ctx(cc.egui_ctx.clone());
             app.apply_cli_state(&cc.egui_ctx, state_override);
             Ok(Box::new(app))
         }),
     )
+}
+
+fn load_window_icon() -> Option<egui::IconData> {
+    let bytes = include_bytes!("../assets/sonar_negative_64.png");
+    let img = image::load_from_memory(bytes).ok()?.into_rgba8();
+    let (width, height) = img.dimensions();
+    Some(egui::IconData {
+        rgba: img.into_raw(),
+        width,
+        height,
+    })
 }

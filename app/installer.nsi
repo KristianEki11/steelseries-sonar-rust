@@ -8,8 +8,13 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
 !define MUI_ABORTWARNING
+!define MUI_ICON "assets\sonar_negative.ico"
+!define MUI_UNICON "assets\sonar_negative.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\sonar.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Launch Sonar now"
+
+Icon "assets\sonar_negative.ico"
+UninstallIcon "assets\sonar_negative.ico"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
@@ -22,6 +27,8 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_LANGUAGE "English"
 
 Section "Install"
+  nsExec::ExecToLog 'taskkill /F /IM sonar.exe'
+  Sleep 400
   SetOutPath "$INSTDIR"
   File "dist\sonar.exe"
   File "dist\Install-Sonar-Drivers.bat"

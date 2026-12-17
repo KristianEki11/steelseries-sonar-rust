@@ -160,6 +160,8 @@ pub struct Store {
     #[serde(skip)]
     api: Option<Arc<SonarApiClient>>,
     #[serde(skip)]
+    shutdown_once: Arc<std::sync::atomic::AtomicBool>,
+    #[serde(skip)]
     wasapi: Option<Arc<WasapiClient>>,
     #[serde(skip)]
     repaint_ctx: Option<egui::Context>,
@@ -261,6 +263,7 @@ impl Default for Store {
             wasapi_active: false,
             wasapi_device_count: 0,
             api: None,
+            shutdown_once: Arc::new(std::sync::atomic::AtomicBool::new(false)),
             wasapi: None,
             repaint_ctx: None,
             app_role_map: HashMap::new(),
@@ -998,9 +1001,8 @@ impl Store {
         };
 
         let mut next = [0.0_f32; 6];
-        let connected = self.connection_status == ConnectionStatus::Connected;
 
-        if connected && !m.vad_peaks.is_empty() {
+        if m.has_vad_meters {
             // Use post-DSP Sonar VAD peak meters (after EQ, Spatial, and ClearCast AI!).
             let sub_roles = [Role::Game, Role::ChatRender, Role::Media, Role::Aux];
             let mut max_render_vad = 0.0_f32;
@@ -1019,15 +1021,14 @@ impl Store {
                 next[role_peak_index(role)] = val;
                 max_render_vad = max_render_vad.max(val);
             }
-            next[role_peak_index(Role::Master)] =
-                (max_render_vad.max(m.render_peak) * master_vol).clamp(0.0, 1.0);
+            next[role_peak_index(Role::Master)] = (max_render_vad * master_vol).clamp(0.0, 1.0);
             next[role_peak_index(Role::ChatCapture)] = if self.mic.muted {
                 0.0
             } else {
                 m.vad_peaks
                     .get("chatCapture")
                     .copied()
-                    .unwrap_or(m.capture_peak)
+                    .unwrap_or(0.0)
                     .clamp(0.0, 1.0)
             };
 
@@ -1047,31 +1048,19 @@ impl Store {
 
         let sub_roles = [Role::Game, Role::ChatRender, Role::Media, Role::Aux];
         let mut routed_peaks = [0.0_f32; 4];
-        let mut any_routed_playing = false;
-        let mut unrouted_playing_peak = 0.0_f32;
 
         for &(pid, peak) in &m.session_peaks {
             if peak <= 0.001 {
                 continue;
             }
-            match self.effective_app_role(pid) {
-                Some(r) if matches!(r, Role::Game | Role::ChatRender | Role::Media | Role::Aux) => {
+            if let Some(r) = self.effective_app_role(pid) {
+                if matches!(r, Role::Game | Role::ChatRender | Role::Media | Role::Aux) {
                     if let Some(pos) = sub_roles.iter().position(|&sr| sr == r) {
                         routed_peaks[pos] = routed_peaks[pos].max(peak);
-                        any_routed_playing = true;
                     }
-                }
-                _ => {
-                    unrouted_playing_peak = unrouted_playing_peak.max(peak);
                 }
             }
         }
-
-        let has_routed_apps = |role: Role| -> bool {
-            let key = role.device_key();
-            self.routed_apps.iter().any(|a| a.role == key)
-                || self.app_role_map.values().any(|&r| r == role)
-        };
 
         for (idx, &role) in sub_roles.iter().enumerate() {
             let ch = self.channel_role(role);
@@ -1081,15 +1070,7 @@ impl Store {
             }
             let gain = (ch.volume * chatmix_factor(role, self.chatmix)).clamp(0.0, 1.0);
             let rp = routed_peaks[idx];
-            let raw = if rp > 0.001 {
-                rp
-            } else if !has_routed_apps(role)
-                && (unrouted_playing_peak > 0.001 || (!any_routed_playing && m.render_peak > 0.001))
-            {
-                (m.render_peak * 0.85).max(unrouted_playing_peak * 0.85)
-            } else {
-                0.0
-            };
+            let raw = if rp > 0.001 { rp } else { 0.0 };
             next[role_peak_index(role)] = (raw * gain).clamp(0.0, 1.0);
         }
 
@@ -2105,10 +2086,27 @@ impl Store {
         }
     }
 
+    pub fn build_quit_hook(&self) -> Arc<dyn Fn() + Send + Sync> {
+        let api = self.api.clone();
+        let once = Arc::clone(&self.shutdown_once);
+        Arc::new(move || {
+            if !once.swap(true, std::sync::atomic::Ordering::SeqCst) {
+                if let Some(ref a) = api {
+                    a.shutdown();
+                } else {
+                    wasapi::disable_all_sonar_vads();
+                }
+            }
+        })
+    }
+
     pub fn shutdown(&mut self) {
         self.wasapi = None;
-        if let Some(api) = self.api.take() {
-            api.shutdown();
+        let api = self.api.take();
+        if !self.shutdown_once.swap(true, std::sync::atomic::Ordering::SeqCst) {
+            if let Some(a) = api {
+                a.shutdown();
+            }
         }
     }
 }
@@ -2539,5 +2537,38 @@ mod tests {
             store.device_label("phys-spk").as_deref(),
             Some("Speakers (Realtek(R) Audio)")
         );
+    }
+
+    #[test]
+    fn unrouted_media_playback_never_lights_all_channel_meters() {
+        let mut store = Store::default();
+        store.master.volume = 1.0;
+        store.media.volume = 1.0;
+        let mut m = wasapi::WasapiMeters::default();
+        m.has_vad_meters = false;
+        m.render_peak = 0.72;
+        m.session_peaks.push((9999, 0.72));
+        store.wasapi_last_meters = m;
+        store.recompute_channel_peaks();
+
+        assert!(store.channel_peaks[role_peak_index(Role::Master)] > 0.7);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::Game)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::ChatRender)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::Media)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::Aux)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::ChatCapture)], 0.0);
+
+        let mut vad_m = wasapi::WasapiMeters::default();
+        vad_m.has_vad_meters = true;
+        vad_m.vad_peaks.insert("media".to_string(), 0.6);
+        store.wasapi_last_meters = vad_m;
+        store.recompute_channel_peaks();
+
+        assert!((store.channel_peaks[role_peak_index(Role::Media)] - 0.6).abs() < 0.001);
+        assert!((store.channel_peaks[role_peak_index(Role::Master)] - 0.6).abs() < 0.001);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::Game)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::ChatRender)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::Aux)], 0.0);
+        assert_eq!(store.channel_peaks[role_peak_index(Role::ChatCapture)], 0.0);
     }
 }

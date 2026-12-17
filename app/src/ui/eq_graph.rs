@@ -668,38 +668,6 @@ fn handle_canvas_interaction(
         state.grab_offset = Vec2::ZERO;
     }
 
-    // Scroll wheel over canvas adjusts Q-factor (0.1..=10.0) on hovered or selected enabled band.
-    if response.hovered() {
-        let scroll_y = ui.ctx().input(|i| i.smooth_scroll_delta.y);
-        if scroll_y.abs() > 0.1 {
-            let target_idx = ui
-                .input(|i| i.pointer.hover_pos())
-                .and_then(|pos| find_nearest_band(eq, pos, 26.0))
-                .or_else(|| {
-                    state
-                        .selected_band
-                        .filter(|&i| i < 10 && eq.bands()[i].enabled)
-                });
-
-            if let Some(idx) = target_idx {
-                if filter_uses_q(eq.bands()[idx].kind) {
-                    ui.ctx().input_mut(|i| {
-                        i.smooth_scroll_delta.y = 0.0;
-                        i.raw_scroll_delta.y = 0.0;
-                    });
-                    state.selected_band = Some(idx);
-                    let band = eq.band_mut(idx);
-                    let factor = (1.0 + (scroll_y / 120.0) * 0.12).clamp(0.5, 2.0);
-                    let next_q = (band.q_factor * factor).clamp(Q_MIN, Q_MAX);
-                    if (band.q_factor - next_q).abs() > 1e-4 {
-                        band.q_factor = next_q;
-                        changed = true;
-                    }
-                }
-            }
-        }
-    }
-
     changed
 }
 

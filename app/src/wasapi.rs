@@ -117,6 +117,7 @@ pub struct WasapiMeters {
     pub render_peak: f32,
     pub capture_peak: f32,
     pub vad_peaks: HashMap<String, f32>,
+    pub has_vad_meters: bool,
     pub session_peaks: Vec<(u32, f32)>,
 }
 
@@ -343,6 +344,7 @@ impl LiveComState {
             render_peak: self.render_peak_smooth,
             capture_peak: self.capture_peak_smooth,
             vad_peaks,
+            has_vad_meters: !self.vad_role_meters.is_empty(),
             session_peaks,
         })
     }
@@ -590,9 +592,49 @@ fn enumerate_with_handles(mut live: Option<&mut LiveComState>) -> Result<WasapiS
                 l.render_meter = Some(meter);
             }
         }
-        let dev_id = default_render_id.as_deref().unwrap_or_default();
-        snap.sessions = enumerate_sessions(dev, dev_id, live.as_deref_mut());
     }
+
+    // Enumerate sessions across default render AND all active Sonar render VAD endpoints
+    // so apps playing on Chat, Media, or Aux are captured with their true endpoint device_id.
+    let mut session_targets: Vec<String> = Vec::new();
+    for ep in &snap.endpoints {
+        if ep.data_flow.eq_ignore_ascii_case("render")
+            && (ep.is_vad || default_render_id.as_deref() == Some(ep.id.as_str()))
+        {
+            session_targets.push(ep.id.clone());
+        }
+    }
+    let mut seen_sessions: HashMap<u32, WasapiSession> = HashMap::new();
+    for ep_id in session_targets {
+        let wide = HSTRING::from(ep_id.as_str());
+        if let Ok(dev) = unsafe { enumerator.GetDevice(PCWSTR(wide.as_ptr())) } {
+            for s in enumerate_sessions(&dev, &ep_id, live.as_deref_mut()) {
+                match seen_sessions.get_mut(&s.process_id) {
+                    Some(existing) => {
+                        let new_active = s.state.eq_ignore_ascii_case("active");
+                        let old_active = existing.state.eq_ignore_ascii_case("active");
+                        if (new_active && !old_active)
+                            || (new_active == old_active && s.peak > existing.peak)
+                        {
+                            *existing = s;
+                        }
+                    }
+                    None => {
+                        seen_sessions.insert(s.process_id, s);
+                    }
+                }
+            }
+        }
+    }
+    let mut merged_sessions: Vec<WasapiSession> = seen_sessions.into_values().collect();
+    merged_sessions.sort_by(|a, b| {
+        let a_act = a.state == "active";
+        let b_act = b.state == "active";
+        b_act
+            .cmp(&a_act)
+            .then_with(|| a.display_name.to_lowercase().cmp(&b.display_name.to_lowercase()))
+    });
+    snap.sessions = merged_sessions;
 
     // Never touch physical capture microphones during enumeration/metering so hardware mic & AI DSP stay idle.
     Ok(snap)
@@ -650,8 +692,10 @@ fn enumerate_flow(
                     l.virtual_mic_session_mgr = Some(mgr);
                 }
             }
-            if is_vad && !vad_role.is_empty() && !(vad_role == "chatCapture" && !l.mic_capture_in_use)
-            {
+            let allow_vad_meter = (flow_name == "render"
+                && matches!(vad_role, "game" | "chatRender" | "media" | "aux"))
+                || (flow_name == "capture" && vad_role == "chatCapture" && l.mic_capture_in_use);
+            if is_vad && allow_vad_meter {
                 if let Ok(meter) = unsafe { dev.Activate::<IAudioMeterInformation>(CLSCTX_ALL, None) }
                 {
                     l.vad_role_meters.insert(vad_role.to_string(), meter);
@@ -1383,6 +1427,36 @@ fn set_endpoint_visibility_with(policy: &PolicyConfigGuard, device_id: &str, vis
     let vis = if visible { 1i32 } else { 0i32 };
     let hr = unsafe { ((*(*policy.0).vtbl).set_endpoint_visibility)(policy.0.cast(), PCWSTR(wide.as_ptr()), vis) };
     hr.is_ok()
+}
+
+/// Check whether any Sonar Virtual Audio Device endpoint exists on the system
+/// (including endpoints currently in `DEVICE_STATE_DISABLED`).
+pub fn has_installed_sonar_vad() -> bool {
+    let Ok(_com) = ComGuard::init_mta() else {
+        return false;
+    };
+    let Ok(enumerator) =
+        (unsafe { CoCreateInstance::<_, IMMDeviceEnumerator>(&MMDeviceEnumerator, None, CLSCTX_ALL) })
+    else {
+        return false;
+    };
+    for flow in [eRender, eCapture] {
+        let Ok(collection) =
+            (unsafe { enumerator.EnumAudioEndpoints(flow, DEVICE_STATE(DEVICE_STATEMASK_ALL)) })
+        else {
+            continue;
+        };
+        let count = unsafe { collection.GetCount() }.unwrap_or(0);
+        for idx in 0..count {
+            let Ok(dev) = (unsafe { collection.Item(idx) }) else {
+                continue;
+            };
+            if read_sonar_vad_role(&dev).is_some() {
+                return true;
+            }
+        }
+    }
+    false
 }
 
 /// Disable all 8 Sonar Virtual Audio Device endpoints in Windows Core Audio.

@@ -6,8 +6,15 @@
 //! eframe viewport immediately on Open/Tab actions.
 
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 use tray_icon::menu::{Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
+use windows::core::{HSTRING, PCWSTR};
+use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+use windows::Win32::UI::WindowsAndMessaging::{
+    FindWindowW, GetWindowThreadProcessId, PostMessageW, SetForegroundWindow, ShowWindow,
+    SW_RESTORE, SW_SHOW, WM_CLOSE,
+};
 
 const ID_OPEN: &str = "sonar.tray.open";
 const ID_MIXER: &str = "sonar.tray.tab.mixer";
@@ -36,7 +43,10 @@ pub struct SonarTray {
 impl SonarTray {
     /// Create the Windows system tray icon and install non-blocking event handlers.
     /// Returns `None` gracefully if the tray subsystem or window message loop is unavailable.
-    pub fn install(ctx: egui::Context) -> Option<Self> {
+    pub fn install(
+        ctx: egui::Context,
+        on_quit: Arc<dyn Fn() + Send + Sync>,
+    ) -> Option<Self> {
         let icon = build_sonar_icon().ok()?;
 
         let open_item = MenuItem::with_id(ID_OPEN, "Open Sonar", true, None);
@@ -105,14 +115,37 @@ impl SonarTray {
         {
             let q = Arc::clone(&queue);
             let ctx_menu = ctx;
+            let on_quit_cb = Arc::clone(&on_quit);
             MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
                 if let Some(action) = action_for_menu_id(event.id()) {
+                    let is_quit = action == TrayAction::Quit;
                     let wake_visible = matches!(
                         action,
                         TrayAction::Open | TrayAction::SelectTab(_) | TrayAction::Quit
                     );
                     push_action(&q, action);
                     wake_viewport(&ctx_menu, wake_visible);
+
+                    if is_quit {
+                        let cb = Arc::clone(&on_quit_cb);
+                        std::thread::Builder::new()
+                            .name("sonar-tray-quit".into())
+                            .spawn(move || {
+                                // Watchdog ensures process always terminates even if COM/driver blocks.
+                                std::thread::spawn(|| {
+                                    std::thread::sleep(Duration::from_millis(1800));
+                                    std::process::exit(0);
+                                });
+                                (cb)();
+                                if let Some(hwnd) = find_app_hwnd() {
+                                    unsafe {
+                                        let _ = PostMessageW(hwnd, WM_CLOSE, WPARAM(0), LPARAM(0));
+                                    }
+                                }
+                                std::process::exit(0);
+                            })
+                            .ok();
+                    }
                 }
             }));
         }
@@ -145,8 +178,30 @@ fn push_action(queue: &Arc<Mutex<Vec<TrayAction>>>, action: TrayAction) {
     }
 }
 
+fn find_app_hwnd() -> Option<HWND> {
+    let title = HSTRING::from("SteelSeries GG — Sonar");
+    let hwnd = unsafe { FindWindowW(PCWSTR::null(), PCWSTR(title.as_ptr())) }.ok()?;
+    if hwnd.0.is_null() {
+        return None;
+    }
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+    if pid == std::process::id() {
+        Some(hwnd)
+    } else {
+        None
+    }
+}
+
 fn wake_viewport(ctx: &egui::Context, show_window: bool) {
     if show_window {
+        if let Some(hwnd) = find_app_hwnd() {
+            unsafe {
+                let _ = ShowWindow(hwnd, SW_SHOW);
+                let _ = ShowWindow(hwnd, SW_RESTORE);
+                let _ = SetForegroundWindow(hwnd);
+            }
+        }
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
         ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);

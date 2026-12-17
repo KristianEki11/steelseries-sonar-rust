@@ -30,8 +30,8 @@ use windows::Win32::System::Com::{
 };
 
 use crate::model::{
-    AudioSample, ChannelMixState, ConnectionStatus, FallbackDeviceItem, FallbackSettingsState,
-    MixEndpoint, OverlaysState, Preset, Role, ShortcutBinding,
+    AudioDevice, AudioSample, ChannelMixState, ConnectionStatus, FallbackDeviceItem,
+    FallbackSettingsState, MixEndpoint, OverlaysState, Preset, Role, RoutedApp, ShortcutBinding,
 };
 use crate::store::sonar_api::{ApiCommand, ApiEvent, ApiSnapshot, WsDelta};
 use crate::store::wasapi::{self, WasapiEndpoint, WasapiSnapshot};
@@ -47,8 +47,31 @@ const KV_NATIVE_STATE: &str = "NATIVE_ENGINE_STATE_V1";
 
 const ALL_CONFIG_ROLES: [&str; 5] = ["game", "chatRender", "chatCapture", "media", "aux"];
 const PLAYBACK_ROLES: [&str; 4] = ["game", "chatRender", "media", "aux"];
-const CLASSIC_VOL_ROLES: [&str; 6] = ["master", "game", "chatRender", "chatCapture", "media", "aux"];
+const CLASSIC_VOL_ROLES: [&str; 6] = ["Master", "game", "chatRender", "chatCapture", "media", "aux"];
 const STREAM_IDS: [&str; 2] = ["monitoring", "streaming"];
+
+fn normalize_vol_role(r: &str) -> String {
+    match r {
+        "master" | "Master" => "Master".to_string(),
+        "game" | "Game" => "game".to_string(),
+        "chatRender" | "chat" | "ChatRender" => "chatRender".to_string(),
+        "chatCapture" | "mic" | "ChatCapture" => "chatCapture".to_string(),
+        "media" | "Media" => "media".to_string(),
+        "aux" | "Aux" => "aux".to_string(),
+        other => other.to_string(),
+    }
+}
+
+fn role_to_redir_id(role_key: &str) -> &'static str {
+    match role_key {
+        "game" | "Game" => "game",
+        "chatRender" | "chat" | "ChatRender" => "chat",
+        "chatCapture" | "mic" | "ChatCapture" => "mic",
+        "media" | "Media" => "media",
+        "aux" | "Aux" => "aux",
+        _ => "game",
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -304,17 +327,6 @@ impl NativeSonarEngine {
         if self.driver_status.vad_present {
             wasapi::sync_sonar_vad_visibility(false, is_stream);
             wasapi::rebrand_sonar_vad_endpoints();
-
-            if let Ok(snap) = wasapi::enumerate_snapshot() {
-                let has_mic_render = snap
-                    .endpoints
-                    .iter()
-                    .any(|e| is_vad_role(e, "chatCapture") && !is_capture_ep(e));
-                if !has_mic_render {
-                    wasapi::sync_sonar_vad_visibility(true, is_stream);
-                    wasapi::rebrand_sonar_vad_endpoints();
-                }
-            }
         }
 
         self.refresh_wasapi_and_defaults(true);
@@ -468,10 +480,11 @@ impl NativeSonarEngine {
             .unwrap_or_default();
 
         for role_key in PLAYBACK_ROLES {
+            let redir_id = role_to_redir_id(role_key);
             let entry = self
                 .persisted
                 .classic_redirections
-                .entry(role_key.to_string())
+                .entry(redir_id.to_string())
                 .or_default();
             if entry.is_empty() {
                 *entry = default_phys_render.clone();
@@ -481,7 +494,7 @@ impl NativeSonarEngine {
             let mic_entry = self
                 .persisted
                 .classic_redirections
-                .entry("chatCapture".to_string())
+                .entry("mic".to_string())
                 .or_default();
             if mic_entry.is_empty() {
                 *mic_entry = default_phys_capture.clone();
@@ -515,10 +528,11 @@ impl NativeSonarEngine {
         if handle_fallback && self.persisted.fallback.enabled && !initial_scan {
             for role_key in ALL_CONFIG_ROLES {
                 let is_capture = role_key == "chatCapture";
+                let redir_id = role_to_redir_id(role_key);
                 let cur = self
                     .persisted
                     .classic_redirections
-                    .get(role_key)
+                    .get(redir_id)
                     .cloned()
                     .unwrap_or_default();
                 let still_active = snap
@@ -531,7 +545,7 @@ impl NativeSonarEngine {
                     {
                         self.persisted
                             .classic_redirections
-                            .insert(role_key.to_string(), replacement);
+                            .insert(redir_id.to_string(), replacement);
                         fallback_changed = true;
                     }
                 }
@@ -540,11 +554,12 @@ impl NativeSonarEngine {
             if !newly_plugged.is_empty() && self.persisted.fallback.wireless_trigger {
                 for role_key in ALL_CONFIG_ROLES {
                     let is_capture = role_key == "chatCapture";
+                    let redir_id = role_to_redir_id(role_key);
                     if let Some(top_dev) = self.best_fallback_device(role_key, is_capture, &snap) {
                         if newly_plugged.contains(&top_dev) {
                             self.persisted
                                 .classic_redirections
-                                .insert(role_key.to_string(), top_dev);
+                                .insert(redir_id.to_string(), top_dev);
                             fallback_changed = true;
                         }
                     }
@@ -796,7 +811,7 @@ impl NativeSonarEngine {
             let master_mute = self
                 .persisted
                 .classic_mutes
-                .get("master")
+                .get("Master")
                 .copied()
                 .unwrap_or(false);
             for rk in PLAYBACK_ROLES {
@@ -804,10 +819,11 @@ impl NativeSonarEngine {
                     continue;
                 };
                 let enabled_ch = self.channel_enabled_flag(rk);
+                let redir_id = role_to_redir_id(rk);
                 let dev_id = self
                     .persisted
                     .classic_redirections
-                    .get(rk)
+                    .get(redir_id)
                     .cloned()
                     .unwrap_or_default();
                 let vol = self
@@ -830,10 +846,10 @@ impl NativeSonarEngine {
                 });
             }
         } else {
-            let mon_master_vol = self.stream_vol("monitoring", "master");
-            let mon_master_mute = self.stream_mute("monitoring", "master");
-            let str_master_vol = self.stream_vol("streaming", "master");
-            let str_master_mute = self.stream_mute("streaming", "master");
+            let mon_master_vol = self.stream_vol("monitoring", "Master");
+            let mon_master_mute = self.stream_mute("monitoring", "Master");
+            let str_master_vol = self.stream_vol("streaming", "Master");
+            let str_master_mute = self.stream_mute("streaming", "Master");
             for rk in PLAYBACK_ROLES {
                 let Some(role) = Role::from_device_key(rk) else {
                     continue;
@@ -873,7 +889,7 @@ impl NativeSonarEngine {
                     .unwrap_or_default(),
                 self.persisted
                     .classic_redirections
-                    .get("chatRender")
+                    .get("chat")
                     .cloned()
                     .unwrap_or_default(),
                 self.persisted
@@ -920,7 +936,7 @@ impl NativeSonarEngine {
         let phys_mic = self
             .persisted
             .classic_redirections
-            .get("chatCapture")
+            .get("mic")
             .cloned()
             .unwrap_or_default();
         let copy_target = if is_stream && self.stream_role_in_mix("streaming", "chatCapture") {
@@ -939,7 +955,7 @@ impl NativeSonarEngine {
             let master_mute = self
                 .persisted
                 .classic_mutes
-                .get("master")
+                .get("Master")
                 .copied()
                 .unwrap_or(false);
             let mic_vol = self
@@ -956,24 +972,24 @@ impl NativeSonarEngine {
                 .unwrap_or(false);
             (mic_vol, master_mute || mic_mute, 1.0, true)
         } else {
-            let mon_gain = (self.stream_vol("monitoring", "master")
+            let mon_gain = (self.stream_vol("monitoring", "Master")
                 * self.stream_vol("monitoring", "chatCapture"))
             .clamp(0.0, 1.0);
-            let mon_mute = self.stream_mute("monitoring", "master")
+            let mon_mute = self.stream_mute("monitoring", "Master")
                 || self.stream_mute("monitoring", "chatCapture")
                 || !self.stream_role_in_mix("monitoring", "chatCapture");
 
-            let str_gain = (self.stream_vol("streaming", "master")
+            let str_gain = (self.stream_vol("streaming", "Master")
                 * self.stream_vol("streaming", "chatCapture"))
             .clamp(0.0, 1.0);
-            let str_mute = self.stream_mute("streaming", "master")
+            let str_mute = self.stream_mute("streaming", "Master")
                 || self.stream_mute("streaming", "chatCapture")
                 || !self.stream_role_in_mix("streaming", "chatCapture");
             (mon_gain, mon_mute, str_gain, str_mute)
         };
 
         if let Some(ref mp) = self.mic_pipe {
-            if !phys_mic.is_empty() && !mic_vad_render.is_empty() {
+            if !phys_mic.is_empty() {
                 mp.configure(&phys_mic, &mic_vad_render, copy_target);
             }
             mp.set_output_gain(out_gain);
@@ -1078,12 +1094,13 @@ impl NativeSonarEngine {
                 }
             }
             ApiCommand::SetClassicVolume { role, volume } => {
+                let role = normalize_vol_role(&role);
                 let vol = volume.clamp(0.0, 1.0);
-                if role == "master" {
+                if role == "Master" {
                     let old_m = self
                         .persisted
                         .classic_volumes
-                        .get("master")
+                        .get("Master")
                         .copied()
                         .unwrap_or(1.0);
                     for ch in ALL_CONFIG_ROLES {
@@ -1095,7 +1112,7 @@ impl NativeSonarEngine {
                         };
                         self.persisted.classic_volumes.insert(ch.to_string(), new_c);
                     }
-                    self.persisted.classic_volumes.insert("master".to_string(), vol);
+                    self.persisted.classic_volumes.insert("Master".to_string(), vol);
                 } else {
                     self.persisted.classic_volumes.insert(role, vol);
                 }
@@ -1106,6 +1123,7 @@ impl NativeSonarEngine {
                 events.push(ApiEvent::WebSocketDelta(self.build_delta()));
             }
             ApiCommand::SetClassicMute { role, muted } => {
+                let role = normalize_vol_role(&role);
                 self.persisted.classic_mutes.insert(role, muted);
                 if self.persisted.engine_enabled {
                     self.sync_all_routing_and_gains_to_hardware();
@@ -1118,6 +1136,7 @@ impl NativeSonarEngine {
                 role,
                 volume,
             } => {
+                let role = normalize_vol_role(&role);
                 let vol = volume.clamp(0.0, 1.0);
                 self.persisted
                     .stream_volumes
@@ -1135,6 +1154,7 @@ impl NativeSonarEngine {
                 role,
                 muted,
             } => {
+                let role = normalize_vol_role(&role);
                 self.persisted
                     .stream_mutes
                     .entry(stream_id)
@@ -1176,10 +1196,11 @@ impl NativeSonarEngine {
             } => {
                 self.persisted.link_all_enabled = enabled;
                 if enabled {
+                    let src_redir = role_to_redir_id(&source_role);
                     let target = self
                         .persisted
                         .classic_redirections
-                        .get(&source_role)
+                        .get(src_redir)
                         .or_else(|| self.persisted.classic_redirections.get("game"))
                         .cloned()
                         .unwrap_or_default();
@@ -1187,7 +1208,7 @@ impl NativeSonarEngine {
                         for rk in PLAYBACK_ROLES {
                             self.persisted
                                 .classic_redirections
-                                .insert(rk.to_string(), target.clone());
+                                .insert(role_to_redir_id(rk).to_string(), target.clone());
                         }
                     }
                 }
@@ -1286,18 +1307,17 @@ impl NativeSonarEngine {
                 redirection_id,
                 device_id,
             } => {
-                if self.persisted.link_all_enabled
-                    && PLAYBACK_ROLES.contains(&redirection_id.as_str())
-                {
+                let redir = role_to_redir_id(&redirection_id);
+                if self.persisted.link_all_enabled && redir != "mic" {
                     for rk in PLAYBACK_ROLES {
                         self.persisted
                             .classic_redirections
-                            .insert(rk.to_string(), device_id.clone());
+                            .insert(role_to_redir_id(rk).to_string(), device_id.clone());
                     }
                 } else {
                     self.persisted
                         .classic_redirections
-                        .insert(redirection_id, device_id);
+                        .insert(redir.to_string(), device_id);
                 }
                 if self.persisted.engine_enabled {
                     self.sync_all_routing_and_gains_to_hardware();
@@ -1353,7 +1373,7 @@ impl NativeSonarEngine {
             } => {
                 self.persisted
                     .classic_redirections
-                    .insert("chatCapture".to_string(), device_id);
+                    .insert("mic".to_string(), device_id);
                 if self.persisted.engine_enabled {
                     self.sync_all_routing_and_gains_to_hardware();
                 }
@@ -1363,7 +1383,7 @@ impl NativeSonarEngine {
             ApiCommand::DetachMicRedirection => {
                 self.persisted
                     .classic_redirections
-                    .insert("chatCapture".to_string(), String::new());
+                    .insert("mic".to_string(), String::new());
                 if let Some(ref mp) = self.mic_pipe {
                     mp.configure("", "", None);
                 }
@@ -1392,7 +1412,7 @@ impl NativeSonarEngine {
                     .persisted
                     .classic_redirections
                     .get("game")
-                    .or_else(|| self.persisted.classic_redirections.get("chatRender"))
+                    .or_else(|| self.persisted.classic_redirections.get("chat"))
                     .cloned();
                 let _ =
                     self.samples
@@ -1409,6 +1429,11 @@ impl NativeSonarEngine {
             }
             ApiCommand::StartMicRecord => {
                 self.samples.stop();
+                if self.persisted.engine_enabled && self.driver_status.vad_present {
+                    wasapi::sync_sonar_vad_visibility(true, self.persisted.mode == "stream");
+                    self.refresh_wasapi_and_defaults(false);
+                    self.sync_all_routing_and_gains_to_hardware();
+                }
                 if let Some(ref mp) = self.mic_pipe {
                     mp.start_record();
                 }
@@ -1416,6 +1441,9 @@ impl NativeSonarEngine {
             ApiCommand::StopMicRecord => {
                 if let Some(ref mp) = self.mic_pipe {
                     mp.stop_record();
+                }
+                if self.persisted.engine_enabled && self.driver_status.vad_present {
+                    wasapi::sync_sonar_vad_visibility(false, self.persisted.mode == "stream");
                 }
             }
             ApiCommand::SetFallbackEnabled(enabled) => {
@@ -1486,7 +1514,7 @@ impl NativeSonarEngine {
                         {
                             self.persisted
                                 .classic_redirections
-                                .insert(role, source_device_id);
+                                .insert(role_to_redir_id(&role).to_string(), source_device_id);
                             if self.persisted.engine_enabled {
                                 self.sync_all_routing_and_gains_to_hardware();
                             }
@@ -1618,7 +1646,7 @@ impl NativeSonarEngine {
             let active_id = self
                 .persisted
                 .classic_redirections
-                .get(rk)
+                .get(role_to_redir_id(rk))
                 .cloned()
                 .unwrap_or_default();
             let mut items = Vec::new();
@@ -1735,6 +1763,69 @@ impl NativeSonarEngine {
         out
     }
 
+    fn build_audio_devices(&self) -> Vec<AudioDevice> {
+        let Some(ref snap) = self.wasapi else {
+            return Vec::new();
+        };
+        snap.endpoints
+            .iter()
+            .map(|ep| AudioDevice {
+                friendly_name: ep.friendly_name.clone(),
+                id: ep.id.clone(),
+                data_flow: ep.data_flow.clone(),
+                role: if ep.is_vad {
+                    ep.role.clone()
+                } else {
+                    "none".into()
+                },
+                channels: ep.channels,
+                default_role: if ep.is_default {
+                    "multimedia".into()
+                } else {
+                    String::new()
+                },
+                fw_update_required: false,
+                state: "active".into(),
+                is_vad: ep.is_vad,
+            })
+            .collect()
+    }
+
+    fn build_routed_apps(&self) -> Vec<RoutedApp> {
+        let Some(ref snap) = self.wasapi else {
+            return Vec::new();
+        };
+        snap.sessions
+            .iter()
+            .map(|s| {
+                let policy_dev = self
+                    .policy
+                    .as_ref()
+                    .and_then(|p| p.get_app_default_endpoint(s.process_id, false));
+                let dev_id = policy_dev.unwrap_or_else(|| s.device_id.clone());
+                let vad_role = snap
+                    .endpoints
+                    .iter()
+                    .find(|e| e.id == dev_id && e.is_vad)
+                    .map(|e| e.role.clone())
+                    .unwrap_or_default();
+                RoutedApp {
+                    id: s.id.clone(),
+                    process_name: s.process_name.clone(),
+                    process_id: s.process_id,
+                    is_system_sound: s.is_system_sound,
+                    state: s.state.clone(),
+                    display_name: s.display_name.clone(),
+                    is_routing_error_prone: false,
+                    routing_error_detected: false,
+                    device_id: dev_id,
+                    role: vad_role,
+                    data_flow: "render".into(),
+                }
+            })
+            .collect()
+    }
+
     fn build_snapshot(&self) -> ApiSnapshot {
         ApiSnapshot {
             connection: self.connection_status(),
@@ -1742,7 +1833,7 @@ impl NativeSonarEngine {
             mode: self.persisted.mode.clone(),
             configs: Some(self.presets.clone()),
             selected_configs: self.selected_configs.clone(),
-            audio_devices: Vec::new(),
+            audio_devices: self.build_audio_devices(),
             classic_redirections: self.persisted.classic_redirections.clone(),
             stream_redirections: self.persisted.stream_redirections.clone(),
             mix_states: self.build_mix_states(),
@@ -1751,7 +1842,7 @@ impl NativeSonarEngine {
             stream_monitoring_locked: false,
             chatmix: self.persisted.chat_mix_balance,
             chatmix_state: "connected".into(),
-            routed_apps: Vec::new(),
+            routed_apps: self.build_routed_apps(),
             channel_enabled: self.channel_enabled_array(),
             link_all_enabled: self.persisted.link_all_enabled,
             device_out_path: self.persisted.device_out_path.clone(),
@@ -1832,8 +1923,8 @@ impl NativeSonarEngine {
             classic_volumes,
             streamer_volumes,
             chatmix: Some((self.persisted.chat_mix_balance, Some("connected".into()))),
-            routed_apps: None,
-            audio_devices: None,
+            routed_apps: Some(self.build_routed_apps()),
+            audio_devices: Some(self.build_audio_devices()),
             channel_enabled: Some(self.channel_enabled_array()),
             stream_role_enabled: Some(self.build_stream_role_enabled_map()),
             stream_monitoring_enabled: Some(self.persisted.stream_monitoring),
@@ -1850,18 +1941,36 @@ impl NativeSonarEngine {
 }
 
 fn normalize_persisted_state(st: &mut EnginePersistState) {
+    if let Some(v) = st.classic_volumes.remove("master") {
+        st.classic_volumes.entry("Master".to_string()).or_insert(v);
+    }
+    if let Some(m) = st.classic_mutes.remove("master") {
+        st.classic_mutes.entry("Master".to_string()).or_insert(m);
+    }
+    if let Some(d) = st.classic_redirections.remove("chatRender") {
+        st.classic_redirections.entry("chat".to_string()).or_insert(d);
+    }
+    if let Some(d) = st.classic_redirections.remove("chatCapture") {
+        st.classic_redirections.entry("mic".to_string()).or_insert(d);
+    }
     for r in CLASSIC_VOL_ROLES {
         st.classic_volumes.entry(r.to_string()).or_insert(1.0);
         st.classic_mutes.entry(r.to_string()).or_insert(false);
     }
     for sid in STREAM_IDS {
         let vols = st.stream_volumes.entry(sid.to_string()).or_default();
+        if let Some(v) = vols.remove("master") {
+            vols.entry("Master".to_string()).or_insert(v);
+        }
         let mutes = st.stream_mutes.entry(sid.to_string()).or_default();
+        if let Some(m) = mutes.remove("master") {
+            mutes.entry("Master".to_string()).or_insert(m);
+        }
         let mix = st.stream_in_mix.entry(sid.to_string()).or_default();
         for r in CLASSIC_VOL_ROLES {
             vols.entry(r.to_string()).or_insert(1.0);
             mutes.entry(r.to_string()).or_insert(false);
-            if r != "master" {
+            if r != "Master" {
                 mix.entry(r.to_string()).or_insert(true);
             }
         }
